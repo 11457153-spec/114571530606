@@ -1,0 +1,462 @@
+/* ==========================================================================
+   1. 基本重設與通用樣式 (Reset & Base Styles)
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Helvetica Neue", Arial, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background-color: #f4f7f5; /* 輕盈的淡綠灰色底，視覺舒適 */
+    color: #2c3e50;
+    line-height: 1.7;
+}
+
+/* ==========================================================================
+   2. 頁首與導覽列 (Header & Navigation)
+   ========================================================================== */
+header {
+    background: linear-gradient(135deg, #2e5a44, #1e3d2f); /* 自然森林漸層綠 */
+    color: #ffffff;
+    padding: 2.5rem 1rem;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+header h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+/* ==========================================================================
+   Hero Banner
+   ========================================================================== */
+
+.hero{
+    position:relative;
+    height:75vh;
+    min-height:550px;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.45),
+        rgba(0,0,0,0.45)
+    ),
+    url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=2000&q=80");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero-overlay{
+    color:white;
+    padding:20px;
+    max-width:900px;
+}
+
+.hero-overlay h2{
+    font-size:3.5rem;
+    margin-bottom:20px;
+    text-shadow:0 4px 12px rgba(0,0,0,.5);
+}
+
+.hero-overlay p{
+    font-size:1.3rem;
+    margin-bottom:30px;
+    line-height:1.8;
+    text-shadow:0 2px 8px rgba(0,0,0,.5);
+}
+
+.hero-btn{
+    display:inline-block;
+    background:#2e5a44;
+    color:white;
+    text-decoration:none;
+    padding:15px 35px;
+    border-radius:50px;
+    font-size:1.1rem;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.hero-btn:hover{
+    background:#4a7c59;
+    transform:translateY(-3px);
+}
+
+nav {
+    background-color: #34495e;
+    position: sticky; /* 捲動時固定在頂部 */
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+nav li {
+    position: relative; /* 作為下拉選單的定位基底 */
+}
+
+nav a {
+    display: block;
+    color: #ecf0f1;
+    text-decoration: none;
+    padding: 1.1rem 1.6rem;
+    font-size: 1.05rem;
+    font-weight: 500;
+    transition: background 0.3s, color 0.3s;
+}
+
+nav a:hover {
+    background-color: #2e5a44;
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   3. 純 CSS 下拉選單邏輯 (Dropdown Menu Menu)
+   ========================================================================== */
+/* 當滑鼠懸停在該項目時，顯示下拉選單 */
+nav li:hover .dropdown-content {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #ffffff;
+    min-width: 240px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    border-radius: 0 0 6px 6px;
+    overflow: hidden;
+    z-index: 1000;
+    border-top: 3px solid #2e5a44;
+}
+
+.dropdown-content li {
+    width: 100%;
+}
+
+.dropdown-content a {
+    color: #333333;
+    padding: 0.9rem 1.2rem;
+    font-size: 0.95rem;
+    border-bottom: 1px solid #f0f0f0;
+    text-align: left;
+}
+
+.dropdown-content a:hover {
+    background-color: #e8f0ec;
+    color: #2e5a44;
+}
+
+.dropdown-content .author {
+    font-size: 0.8rem;
+    color: #888888;
+    margin-left: 6px;
+    font-weight: normal;
+}
+
+/* 針對「關於」大型下拉視窗的特殊處理 */
+.dropdown-about {
+    position: static; /* 讓內容相對於整個 nav 計算寬度 */
+}
+
+.about-box {
+    width: 100%;
+    max-width: 650px;
+    left: 50%;
+    transform: translateX(-50%); /* 居中對齊 */
+    padding: 25px;
+    color: #333333;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.about-box h2 {
+    color: #2e5a44;
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    border-bottom: 2px solid #2e5a44;
+    padding-bottom: 6px;
+}
+
+.about-box h3 {
+    color: #4a7c59;
+    font-size: 1.1rem;
+    margin: 18px 0 6px 0;
+}
+
+.about-box p {
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    text-align: justify;
+}
+
+.about-box .slogan {
+    font-style: italic;
+    color: #666666;
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 20px;
+    background-color: #f9f9f9;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+.warning-note {
+    background-color: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 12px;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #856404;
+    border-radius: 0 4px 4px 0;
+}
+
+/* ==========================================================================
+   4. 主要內容區與地圖 (Main Content & Map Container)
+   ========================================================================== */
+main {
+    max-width: 1100px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+}
+
+.content-box {
+    background: #ffffff;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+    border: 1px solid #eef2ef;
+}
+
+.content-box h2 {
+    color: #2e5a44;
+    margin-bottom: 1.2rem;
+    font-size: 1.8rem;
+    border-left: 6px solid #2e5a44;
+    padding-left: 12px;
+}
+
+/* 響應式地圖容器（維持 16:9 比例） */
+.map-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; 
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin-top: 1.5rem;
+}
+
+.map-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* ==========================================================================
+   5. 純 CSS 全螢幕燈箱彈出視窗 (Fullscreen Overlay via :target)
+   ========================================================================== */
+.fullscreen-overlay {
+    display: none; /* 預設隱藏 */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75); /* 暗色半透明背景 */
+    z-index: 10000;
+    overflow-y: auto; /* 內容過長時允許內部捲動 */
+    backdrop-filter: blur(5px); /* 背景模糊特效 */
+}
+
+/* 當 URL 的 Hash 錨點與該元素 ID 吻合時觸發顯示 */
+.fullscreen-overlay:target {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* 頂部留空，適合長圖文調閱 */
+}
+
+.overlay-content {
+    background-color: #ffffff;
+    margin: 45px auto;
+    padding: 35px;
+    width: 90%;
+    max-width: 780px;
+    border-radius: 16px;
+    position: relative;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+    animation: slideDown 0.35s ease-out;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.close-btn {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    font-size: 0.95rem;
+    color: #e74c3c;
+    text-decoration: none;
+    font-weight: bold;
+    border: 1px solid #e74c3c;
+    padding: 6px 14px;
+    border-radius: 30px;
+    transition: all 0.2s ease;
+    background-color: #fff;
+}
+
+.close-btn:hover {
+    background-color: #e74c3c;
+    color: #ffffff;
+}
+
+.overlay-header {
+    margin-bottom: 22px;
+    border-bottom: 2px solid #eef2ef;
+    padding-bottom: 15px;
+    margin-right: 120px; /* 留空間給關閉按鈕，避免重疊 */
+}
+
+.overlay-header h2 {
+    color: #2e5a44;
+    font-size: 1.65rem;
+}
+
+.overlay-author {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    display: block;
+    margin-top: 6px;
+}
+
+.overlay-body p {
+    margin-bottom: 16px;
+    text-align: justify;
+    font-size: 1.05rem;
+    color: #34495e;
+}
+
+/* 精準修正後的生態/環境圖片樣式 */
+.overlay-body img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover; /* 保持正確圖片比例裁切，不變形 */
+    border-radius: 10px;
+    margin-top: 18px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+    border: 1px solid #e0e0e0;
+}
+
+/* ==========================================================================
+   6. 頁尾 (Footer)
+   ========================================================================== */
+footer {
+    background-color: #2e5a44;
+    color: #ffffff;
+    text-align: center;
+    padding: 1.8rem 1rem;
+    margin-top: 5rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   7. 響應式斷點設計 (Responsive Web Design - RWD)
+   ========================================================================== */
+@media (max-width: 820px) {
+        .hero{
+        height:55vh;
+        min-height:380px;
+        background-attachment:scroll;
+    }
+
+    .hero-overlay h2{
+        font-size:2rem;
+    }
+
+    .hero-overlay p{
+        font-size:1rem;
+    }
+
+    .hero-btn{
+        padding:12px 25px;
+    }
+    nav ul {
+        flex-direction: column; /* 行動裝置改為縱向排列 */
+    }
+    
+    nav a {
+        text-align: center;
+        padding: 0.9rem;
+        border-bottom: 1px solid #2c3e50;
+    }
+    
+    .dropdown-content {
+        position: static; /* 取消絕對定位，改為隨流依序展開 */
+        width: 100%;
+        box-shadow: none;
+        background-color: #2c3e50;
+        border-top: none;
+        border-radius: 0;
+    }
+    
+    .dropdown-content a {
+        color: #ecf0f1;
+        padding-left: 2.5rem;
+        background-color: #3d566e;
+    }
+    
+    .about-box {
+        max-width: 100%;
+        transform: none;
+        left: 0;
+    }
+    
+    .overlay-content {
+        margin: 20px auto;
+        padding: 22px;
+        width: 95%;
+    }
+    
+    .close-btn {
+        position: relative;
+        display: inline-block;
+        float: right;
+        top: 0;
+        right: 0;
+        margin-bottom: 15px;
+    }
+    
+    .overlay-header {
+        margin-right: 0;
+        clear: both;
+    }
+}
